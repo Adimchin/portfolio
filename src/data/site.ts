@@ -14,7 +14,6 @@ export type Project = {
   slug: string;
   index: string;
   name: string;
-  dates: string;
   status: string;
   /* Problem first: what this solves, before any technology is named. */
   problem: string;
@@ -34,7 +33,6 @@ export const projects: Project[] = [
     slug: "nexus-shop",
     index: "01",
     name: "Nexus Shop",
-    dates: "Jul 2026 — ongoing",
     status: "Live",
     problem:
       "Lets shoppers buy electronic equipment online without visiting a physical store, while the owner manages products, categories and stock from a protected admin dashboard with role-based access — instead of tracking inventory by hand.",
@@ -42,7 +40,7 @@ export const projects: Project[] = [
       "Full storefront with categories, featured products and clear pricing",
       "Protected admin dashboard for products, categories and inventory",
       "Role-based access: only admin accounts can reach the dashboard",
-      "Sign-up and sign-in with JWT auth and email verification",
+      "Sign-up and sign-in secured with JWT auth",
       "Separate frontend and backend, deployed and running live",
     ],
     note: "The admin dashboard and inventory tools sit behind sign-in, so they are not visible on the public storefront. I am happy to walk through them live — just ask.",
@@ -68,7 +66,6 @@ export const projects: Project[] = [
     slug: "movieworld",
     index: "02",
     name: "MovieWorld",
-    dates: "Mar — Dec 2026",
     status: "Live · finished for now",
     problem:
       "Helps users browse, search and decide what to watch next, with detailed pages for movies and TV series instead of scrolling through endless lists with no information.",
@@ -94,7 +91,7 @@ export const skillGroups = [
   },
   {
     title: "Backend",
-    skills: ["Node.js", "Express", "REST APIs", "JWT auth", "Email verification"],
+    skills: ["Node.js", "Express", "REST APIs", "JWT auth"],
   },
   {
     title: "Database & tools",

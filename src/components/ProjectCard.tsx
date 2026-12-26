@@ -53,12 +53,9 @@ export default function ProjectCard({ project }: { project: Project }) {
       </div>
 
       <div className="px-5 py-10 sm:px-8 sm:py-12">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <p className={`font-mono text-sm font-bold tracking-[0.25em] uppercase ${colours.accent}`}>
-            Project {project.index}
-          </p>
-          <p className={`font-mono text-sm ${colours.muted}`}>{project.dates}</p>
-        </div>
+        <p className={`font-mono text-sm font-bold tracking-[0.25em] uppercase ${colours.accent}`}>
+          Project {project.index}
+        </p>
 
         <h3 className="mt-4 font-display text-5xl font-bold tracking-tight uppercase sm:text-6xl">
           {project.name}

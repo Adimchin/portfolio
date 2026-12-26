@@ -6,7 +6,7 @@ import "./globals.css";
   Three fonts, each with one job:
   - Space Grotesk: big display headings
   - Inter: normal reading text
-  - Geist Mono: small labels, dates and tags
+  - Geist Mono: small labels and tags
   next/font downloads and self-hosts them, so there is no extra
   request to Google when a visitor loads the page.
 */
