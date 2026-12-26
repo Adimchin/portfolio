@@ -24,6 +24,8 @@ export type Project = {
   liveUrl: string;
   liveLabel: string;
   githubUrl: string;
+  /* Optional live backend API link, for full-stack projects. */
+  apiUrl?: string;
   /* "panel" renders the inverted (dark in light mode) treatment. */
   variant: "panel" | "surface";
 };
@@ -60,6 +62,7 @@ export const projects: Project[] = [
     liveUrl: "https://nexus-shop-frontend.vercel.app/",
     liveLabel: "nexus-shop-frontend.vercel.app",
     githubUrl: "https://github.com/Adimchin/nexus-shop-frontend",
+    apiUrl: "https://nexus-shop-backend-production.up.railway.app/",
     variant: "panel",
   },
   {

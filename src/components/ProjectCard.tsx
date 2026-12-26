@@ -116,6 +116,17 @@ export default function ProjectCard({ project }: { project: Project }) {
             GitHub <span aria-hidden="true">↗</span>
             <span className="sr-only">(opens in a new tab)</span>
           </a>
+          {project.apiUrl && (
+            <a
+              href={project.apiUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`rounded-full border-2 px-7 py-3.5 font-bold transition-colors ${colours.githubButton}`}
+            >
+              Backend API <span aria-hidden="true">↗</span>
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          )}
         </div>
       </div>
     </article>
