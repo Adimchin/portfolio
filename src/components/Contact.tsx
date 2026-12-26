@@ -1,3 +1,4 @@
+import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/Reveal";
 import { links } from "@/data/site";
 
@@ -19,34 +20,47 @@ export default function Contact() {
             Want to talk about a project, see the Nexus Shop admin dashboard
             walked through live, or just say hello? My inbox is open.
           </p>
-
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a
-              href={`mailto:${links.email}`}
-              className="rounded-full border-2 border-ink bg-accent px-7 py-3.5 font-bold text-accent-ink shadow-[5px_5px_0_0_var(--ink)] transition-transform hover:-translate-y-0.5"
-            >
-              {links.email}
-            </a>
-            <a
-              href={links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border-2 border-ink bg-surface px-7 py-3.5 font-bold transition-transform hover:-translate-y-0.5 hover:bg-ink hover:text-paper"
-            >
-              GitHub <span aria-hidden="true">↗</span>
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-            <a
-              href={links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border-2 border-ink bg-surface px-7 py-3.5 font-bold transition-transform hover:-translate-y-0.5 hover:bg-ink hover:text-paper"
-            >
-              LinkedIn <span aria-hidden="true">↗</span>
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-          </div>
         </Reveal>
+
+        <div className="mt-12 grid items-start gap-10 lg:grid-cols-[1.4fr_1fr]">
+          <Reveal>
+            <ContactForm />
+          </Reveal>
+
+          <Reveal>
+            <div>
+              <p className="font-mono text-xs font-bold tracking-[0.2em] text-muted uppercase">
+                Or reach me directly
+              </p>
+              <div className="mt-5 flex flex-col items-start gap-4">
+                <a
+                  href={`mailto:${links.email}`}
+                  className="rounded-full border-2 border-ink bg-accent px-7 py-3.5 font-bold text-accent-ink shadow-[5px_5px_0_0_var(--ink)] transition-transform hover:-translate-y-0.5"
+                >
+                  {links.email}
+                </a>
+                <a
+                  href={links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border-2 border-ink bg-surface px-7 py-3.5 font-bold transition-transform hover:-translate-y-0.5 hover:bg-ink hover:text-paper"
+                >
+                  GitHub <span aria-hidden="true">↗</span>
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+                <a
+                  href={links.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border-2 border-ink bg-surface px-7 py-3.5 font-bold transition-transform hover:-translate-y-0.5 hover:bg-ink hover:text-paper"
+                >
+                  LinkedIn <span aria-hidden="true">↗</span>
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              </div>
+            </div>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
