@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/*
+  Dark mode is switched by adding a "dark" class to the <html> element
+  (see ThemeToggle). This line tells Tailwind that `dark:` classes should
+  follow that class instead of only the operating-system setting.
+*/
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Colour tokens. Every colour on the site comes from these variables.
+  The light values live on :root, the dark values on .dark, so flipping
+  the class on <html> recolours the whole page at once.
+*/
+:root {
+  --paper: #faf5ec; /* page background */
+  --surface: #fffdf8; /* cards and panels */
+  --ink: #171410; /* main text */
+  --muted: #57504a; /* secondary text */
+  --accent: #c2410c; /* links, buttons, highlights (dark enough for text) */
+  --accent-bright: #ff5c1a; /* big decorative shapes only */
+  --accent-ink: #ffffff; /* text sitting on top of --accent */
+  --panel: #171410; /* inverted panel background */
+  --panel-ink: #faf5ec; /* text on the inverted panel */
+  --panel-muted: #d8cfc2; /* secondary text on the inverted panel */
+  --panel-accent: #ffb59a; /* highlight text on the inverted panel */
+  --grid-line: rgb(23 20 16 / 0.08);
+}
+
+.dark {
+  --paper: #131110;
+  --surface: #1d1a17;
+  --ink: #f5efe6;
+  --muted: #c9bfb2;
+  --accent: #ff7a3d;
+  --accent-bright: #ff5c1a;
+  --accent-ink: #1a0e06;
+  --panel: #f5efe6;
+  --panel-ink: #171410;
+  --panel-muted: #4a443d;
+  --panel-accent: #c2410c;
+  --grid-line: rgb(245 239 230 / 0.07);
+}
+
+/* Expose the variables to Tailwind so classes like bg-paper and
+   text-accent exist. */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-ink: var(--accent-ink);
+  --color-panel: var(--panel);
+  --color-panel-ink: var(--panel-ink);
+  --color-panel-muted: var(--panel-muted);
+  --color-panel-accent: var(--panel-accent);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Faint blueprint grid used behind the hero. */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Outlined display text (the second line of the hero name). */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+/* Scrolling skills strip. The list is duplicated in the markup and the
+   strip moves left by half its width, then loops seamlessly. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+/* Scroll-reveal starting state. The Reveal component removes these
+   classes when the element enters the screen. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* If JavaScript is off, never hide content behind the reveal effect. */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Respect people who ask their device for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
