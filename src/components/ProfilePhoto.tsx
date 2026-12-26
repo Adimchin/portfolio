@@ -45,8 +45,8 @@ export default function ProfilePhoto() {
       </div>
 
       {/* Sticker badge overlapping the corner. */}
-      <div className="absolute -bottom-5 -left-3 -rotate-6 rounded-xl border-2 border-ink bg-accent px-4 py-2 font-mono text-xs font-bold tracking-widest text-accent-ink uppercase shadow-[4px_4px_0_0_var(--ink)] sm:-left-6">
-        Next.js · TypeScript · Postgres
+      <div className="sticker-pop absolute -bottom-5 -left-3 rounded-xl border-2 border-ink bg-accent px-4 py-2 font-mono text-xs font-bold tracking-widest text-accent-ink uppercase shadow-[4px_4px_0_0_var(--ink)] sm:-left-6">
+        Build it · Ship it · Improve it
       </div>
     </div>
   );

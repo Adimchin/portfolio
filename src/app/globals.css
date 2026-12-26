@@ -129,6 +129,90 @@ body {
   }
 }
 
+
+/* Hero entry animation. Elements start hidden, then rise into place
+   one after another. Each element sets its own start time with the
+   --enter-delay variable in Hero.tsx, so the stagger is easy to tune.
+   Pure CSS — no JavaScript, no animation library. */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-enter {
+  opacity: 0;
+  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+/* Letter-by-letter reveal for the "Full-stack developer" badge.
+   Each letter span carries its position in --i, and the delay grows
+   with it, so the word types itself in quickly. */
+@keyframes hero-letter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-letter {
+  display: inline-block;
+  opacity: 0;
+  animation: hero-letter 0.35s ease-out forwards;
+  animation-delay: calc(150ms + var(--i) * 35ms);
+}
+
+/* The photo panel slides in with a slight tilt that settles flat. */
+@keyframes hero-photo {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotate(2.5deg) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-photo-enter {
+  opacity: 0;
+  animation: hero-photo 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: 450ms;
+}
+
+/* The sticker badge pops in last, overshooting slightly before it
+   settles at its resting -6 degree tilt. */
+@keyframes sticker-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(-16deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.1) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+.sticker-pop {
+  opacity: 0;
+  animation: sticker-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: 1100ms;
+}
+
 /* Respect people who ask their device for less motion. */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -143,5 +227,17 @@ body {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .hero-enter,
+  .hero-letter,
+  .hero-photo-enter,
+  .sticker-pop {
+    opacity: 1;
+    animation: none;
+  }
+
+  .sticker-pop {
+    transform: rotate(-6deg);
   }
 }
