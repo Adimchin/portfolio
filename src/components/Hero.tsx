@@ -54,9 +54,9 @@ export default function Hero() {
             className="hero-enter mt-7 max-w-xl text-lg leading-relaxed text-muted sm:text-xl"
             style={{ "--enter-delay": "700ms" } as CSSProperties}
           >
-            I build complete web products — database, API and interface — and
-            ship them live. Next.js, React and TypeScript on the front;
-            Node.js, Express and Postgres behind it.
+            I craft clean, responsive interfaces wired directly to reliable
+            backend logic and durable Postgres databases — complete products,
+            built end to end and shipped live.
           </p>
 
           <div

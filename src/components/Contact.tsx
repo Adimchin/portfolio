@@ -13,7 +13,7 @@ export default function Contact() {
             id="contact-heading"
             className="mt-4 max-w-3xl font-display text-5xl leading-[1.02] font-bold tracking-tight uppercase sm:text-7xl"
           >
-            Let&apos;s build <span className="text-accent">something.</span>
+            Let&apos;s build <span className="text-accent">something real.</span>
           </h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
             Want to talk about a project, see the Nexus Shop admin dashboard
