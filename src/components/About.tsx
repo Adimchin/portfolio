@@ -9,9 +9,9 @@ export default function About() {
           <SectionHeading index="01 — About" title="Builder, end to end" id="about-heading" />
           <div className="grid gap-10 lg:grid-cols-2">
             <p className="text-2xl leading-snug font-medium sm:text-3xl">
-              I&apos;m curious about what happens{" "}
-              <em className="text-accent not-italic">after the click</em> —
-              and I like building both sides of that moment.
+              I don&apos;t just build screens. I build the whole product —
+              the database it stores data in, the API that moves that data,
+              and the interface people actually use.
             </p>
             <div className="space-y-5 text-lg leading-relaxed text-muted">
               <p>
@@ -24,16 +24,17 @@ export default function About() {
               <p>
                 That is the part I enjoy most: crafting what the user sees
                 and touches, then wiring it to the machinery running behind
-                the scenes, until the two feel like one product instead of
-                two separate worlds. Interface, API, database — I think in
-                complete systems, not isolated pieces.
+                the scenes. A button that looks good but does nothing is
+                just decoration. I want the click to travel, get an answer,
+                and come back with something real.
               </p>
               <p>
-                I ask how things work underneath, pull them apart, and put
-                them back together until I can explain every part. Curiosity
-                starts it; finishing properly — the loading states, the
-                error states, the details most people skip — is what makes
-                it real.
+                I&apos;m still learning, and I won&apos;t pretend otherwise.
+                What I can promise is how I work: I test what I build, I
+                read the error instead of guessing at it, and I don&apos;t
+                ship code I can&apos;t explain. Every project teaches me
+                something the last one didn&apos;t — that&apos;s exactly why
+                I keep building.
               </p>
             </div>
           </div>
