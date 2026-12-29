@@ -45,7 +45,7 @@ export default function ThemeToggle() {
       onClick={toggleTheme}
       aria-pressed={isDark}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-ink bg-surface text-ink transition-transform hover:-rotate-12 hover:bg-accent hover:text-accent-ink"
+      className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center border border-line text-ink transition-colors hover:border-accent hover:text-accent"
     >
       {/* Moon shows in light mode, sun shows in dark mode.
           The dark: classes handle the swap, no JavaScript needed. */}

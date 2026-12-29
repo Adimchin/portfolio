@@ -12,7 +12,14 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
   If the visitor prefers reduced motion, the CSS in globals.css
   shows everything immediately with no animation.
 */
-export default function Reveal({ children }: { children: ReactNode }) {
+export default function Reveal({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  /* Extra classes for layout, e.g. grid column spans. */
+  className?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -35,7 +42,7 @@ export default function Reveal({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div ref={ref} className={`reveal ${isVisible ? "reveal-visible" : ""}`}>
+    <div ref={ref} className={`reveal ${className} ${isVisible ? "reveal-visible" : ""}`}>
       {children}
     </div>
   );

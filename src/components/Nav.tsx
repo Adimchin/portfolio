@@ -1,50 +1,52 @@
+import LocalTime from "@/components/LocalTime";
 import ThemeToggle from "@/components/ThemeToggle";
+import { links } from "@/data/site";
 
-const navLinks = [
+/* Masthead: name left, contents centre, local time and theme right.
+   A double rule underneath, like a newspaper nameplate. */
+const contents = [
+  { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
+  { label: "Stack", href: "#stack" },
   { label: "Contact", href: "#contact" },
 ];
 
 export default function Nav() {
   return (
-    <header className="sticky top-0 z-50 border-b-2 border-ink bg-paper/90 backdrop-blur">
-      <nav
-        aria-label="Main"
-        className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8"
-      >
-        <a
-          href="#top"
-          className="font-display text-xl font-bold tracking-tight"
-          aria-label="Nkoro Fortune — back to top"
-        >
-          NF<span className="text-accent">.</span>
+    <header className="sticky top-0 z-50 bg-paper/95 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a href="#top" className="font-display text-xl font-semibold tracking-tight">
+          Nkoro <span className="italic">Fortune</span>
+          <span className="text-copper">.</span>
         </a>
 
-        <ul className="hidden items-center gap-7 font-mono text-sm tracking-wide uppercase md:flex">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="underline-offset-4 transition-colors hover:text-accent hover:underline hover:decoration-2"
-              >
-                {link.label}
-              </a>
-            </li>
+        <nav aria-label="Contents" className="hidden items-center gap-7 md:flex">
+          {contents.map((item, i) => (
+            <a key={item.href} href={item.href} className="field-label link-line">
+              <span className="mr-1.5 text-copper">0{i + 1}</span>
+              {item.label}
+            </a>
           ))}
-        </ul>
+        </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
+          <span className="field-label hidden text-muted lg:block">
+            <LocalTime />
+          </span>
           <a
-            href="#contact"
-            className="hidden rounded-full border-2 border-ink bg-ink px-5 py-2.5 text-sm font-bold text-paper transition-transform hover:-translate-y-0.5 sm:block"
+            href={links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="field-label link-line hidden sm:block"
           >
-            Get in touch
+            GitHub ↗
           </a>
           <ThemeToggle />
         </div>
-      </nav>
+      </div>
+      {/* Double rule: thick over thin, the newspaper nameplate. */}
+      <div className="border-t-2 border-ink" />
+      <div className="mt-[3px] border-t border-ink" />
     </header>
   );
 }
