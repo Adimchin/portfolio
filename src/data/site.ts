@@ -21,7 +21,7 @@ export type Project = {
   /* Optional honest note shown in a highlighted box. */
   note?: string;
   stack: string[];
-  /* Screenshot of the live site, shown as the project figure. */
+  /* Screenshot of the live site, shown inside the browser frame. */
   screenshot: string;
   screenshotAlt: string;
   liveUrl: string;
@@ -29,6 +29,8 @@ export type Project = {
   githubUrl: string;
   /* Optional live backend API link, for full-stack projects. */
   apiUrl?: string;
+  /* "panel" renders the inverted (dark in light mode) treatment. */
+  variant: "panel" | "surface";
 };
 
 export const projects: Project[] = [
@@ -66,6 +68,7 @@ export const projects: Project[] = [
     liveLabel: "nexus-shop-frontend.vercel.app",
     githubUrl: "https://github.com/Adimchin/nexus-shop-frontend",
     apiUrl: "https://nexus-shop-backend-production.up.railway.app/",
+    variant: "panel",
   },
   {
     slug: "movieworld",
@@ -87,6 +90,7 @@ export const projects: Project[] = [
     liveUrl: "https://adimchin-movie-recommender-app.vercel.app/",
     liveLabel: "adimchin-movie-recommender-app.vercel.app",
     githubUrl: "https://github.com/Adimchin/movie-recommender-app",
+    variant: "surface",
   },
 ];
 
@@ -105,3 +109,14 @@ export const skillGroups = [
   },
 ];
 
+/* Words shown in the scrolling strip under the hero. */
+export const marqueeWords = [
+  "Next.js",
+  "React",
+  "TypeScript",
+  "Node.js",
+  "Express",
+  "Postgres",
+  "Tailwind CSS",
+  "REST APIs",
+];

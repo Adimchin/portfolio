@@ -1,52 +1,64 @@
 @import "tailwindcss";
 
 /*
-  Redesign concept: "the datasheet".
-  Fortune studies electronics engineering and builds full-stack
-  products, so the page is set like an engineering datasheet crossed
-  with a newspaper: serif display type, mono field labels, thin
-  rules, figure captions, and one signal colour spent sparingly.
-  No gradients, no glass, no floating cards.
-
-  Dark mode is switched by adding a "dark" class to <html>
-  (see ThemeToggle), so dark: classes follow that class.
+  Dark mode is switched by adding a "dark" class to the <html> element
+  (see ThemeToggle). This line tells Tailwind that `dark:` classes should
+  follow that class instead of only the operating-system setting.
 */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+  Colour tokens. Every colour on the site comes from these variables.
+  The light values live on :root, the dark values on .dark, so flipping
+  the class on <html> recolours the whole page at once.
+*/
 :root {
-  --paper: #f4efe4;
-  --surface: #fbf8f0;
-  --ink: #1a1712;
-  --muted: #5d564b;
-  --accent: #14532d; /* PCB green: links, labels, the signal line */
-  --copper: #9a5b13; /* copper trace: small highlights only */
-  --line: rgb(26 23 18 / 0.22);
-  --line-soft: rgb(26 23 18 / 0.12);
+  --paper: #faf5ec; /* page background */
+  --surface: #fffdf8; /* cards and panels */
+  --ink: #171410; /* main text */
+  --muted: #57504a; /* secondary text */
+  --accent: #c2410c; /* links, buttons, highlights (dark enough for text) */
+  --accent-bright: #ff5c1a; /* big decorative shapes only */
+  --accent-ink: #ffffff; /* text sitting on top of --accent */
+  --panel: #171410; /* inverted panel background */
+  --panel-ink: #faf5ec; /* text on the inverted panel */
+  --panel-muted: #d8cfc2; /* secondary text on the inverted panel */
+  --panel-accent: #ffb59a; /* highlight text on the inverted panel */
+  --grid-line: rgb(23 20 16 / 0.08);
 }
 
 .dark {
-  --paper: #101410;
-  --surface: #171c17;
-  --ink: #ede8da;
-  --muted: #b3ac9c;
-  --accent: #8fc79a;
-  --copper: #d9a05b;
-  --line: rgb(237 232 218 / 0.26);
-  --line-soft: rgb(237 232 218 / 0.13);
+  --paper: #131110;
+  --surface: #1d1a17;
+  --ink: #f5efe6;
+  --muted: #c9bfb2;
+  --accent: #ff7a3d;
+  --accent-bright: #ff5c1a;
+  --accent-ink: #1a0e06;
+  --panel: #f5efe6;
+  --panel-ink: #171410;
+  --panel-muted: #4a443d;
+  --panel-accent: #c2410c;
+  --grid-line: rgb(245 239 230 / 0.07);
 }
 
+/* Expose the variables to Tailwind so classes like bg-paper and
+   text-accent exist. */
 @theme inline {
   --color-paper: var(--paper);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
-  --color-copper: var(--copper);
-  --color-line: var(--line);
-  --color-line-soft: var(--line-soft);
-  --font-sans: var(--font-plex-sans);
-  --font-display: var(--font-fraunces);
-  --font-mono: var(--font-plex-mono);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-ink: var(--accent-ink);
+  --color-panel: var(--panel);
+  --color-panel-ink: var(--panel-ink);
+  --color-panel-muted: var(--panel-muted);
+  --color-panel-accent: var(--panel-accent);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+  --font-mono: var(--font-geist-mono);
 }
 
 html {
@@ -56,126 +68,176 @@ html {
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-plex-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
 }
 
-::selection {
-  background: var(--accent);
-  color: var(--paper);
-}
-
+/* Visible keyboard focus everywhere. */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 
-/* Mono field label, the datasheet voice of the page. */
-.field-label {
-  font-family: var(--font-plex-mono), monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+/* Faint blueprint grid used behind the hero. */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
-/*
-  Underline that grows from the left on hover.
-  The line is a background image sized 0 -> 100% wide;
-  background-size can be transitioned, text-decoration cannot.
-*/
-.link-line {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 1px;
-  transition: background-size 0.35s ease;
-  padding-bottom: 2px;
-}
-.link-line:hover {
-  background-size: 100% 1px;
+/* Outlined display text (the second line of the hero name). */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
 }
 
-/*
-  Scroll reveal (see Reveal.tsx): content starts slightly low and
-  transparent, then settles when it enters the screen.
-*/
+/* Scrolling skills strip. The list is duplicated in the markup and the
+   strip moves left by half its width, then loops seamlessly. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+/* Scroll-reveal starting state. The Reveal component removes these
+   classes when the element enters the screen. */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(24px);
   transition:
     opacity 0.7s ease,
     transform 0.7s ease;
 }
+
 .reveal-visible {
   opacity: 1;
   transform: none;
 }
 
-/* Figure reveal: the screenshot is uncovered top to bottom,
-   like a page being read, instead of fading in. */
-.reveal-figure {
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 1s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.reveal-visible .reveal-figure {
-  clip-path: inset(0 0 0 0);
+/* If JavaScript is off, never hide content behind the reveal effect. */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-/* The signal trace in About: a line that draws itself across
-   the steps when the section scrolls into view. */
-.trace-line {
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
-}
-.reveal-visible .trace-line {
-  transform: scaleX(1);
-}
 
-/* Hero entrance: one quiet rise, staggered by inline delay.
-   No letter tricks; the type itself is the event. */
-@keyframes rise {
+/* Hero entry animation. Elements start hidden, then rise into place
+   one after another. Each element sets its own start time with the
+   --enter-delay variable in Hero.tsx, so the stagger is easy to tune.
+   Pure CSS — no JavaScript, no animation library. */
+@keyframes hero-rise {
   from {
     opacity: 0;
-    transform: translateY(26px);
+    transform: translateY(28px);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
-.rise {
-  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+.hero-enter {
+  opacity: 0;
+  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--enter-delay, 0ms);
 }
 
-/* Portrait plate: printed in grey, colour on hover. */
-.plate-photo {
-  filter: grayscale(1) contrast(1.05);
-  transition: filter 0.6s ease;
-}
-.plate-photo:hover {
-  filter: none;
-}
-
-/* Screenshot inside its figure frame. */
-.figure-img {
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-a:hover .figure-img {
-  transform: scale(1.025);
+/* Letter-by-letter reveal for the "Full-stack developer" badge.
+   Each letter span carries its position in --i, and the delay grows
+   with it, so the word types itself in quickly. */
+@keyframes hero-letter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
+.hero-letter {
+  display: inline-block;
+  opacity: 0;
+  animation: hero-letter 0.35s ease-out forwards;
+  animation-delay: calc(150ms + var(--i) * 35ms);
+}
+
+/* The photo panel slides in with a slight tilt that settles flat. */
+@keyframes hero-photo {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotate(2.5deg) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-photo-enter {
+  opacity: 0;
+  animation: hero-photo 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: 450ms;
+}
+
+/* The sticker badge pops in last, overshooting slightly before it
+   settles at its resting -6 degree tilt. */
+@keyframes sticker-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(-16deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.1) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+.sticker-pop {
+  opacity: 0;
+  animation: sticker-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: 1100ms;
+}
+
+/* Respect people who ask their device for less motion. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .reveal,
-  .reveal-figure,
-  .trace-line,
-  .rise {
+
+  .animate-marquee {
+    animation: none;
+  }
+
+  .reveal {
     opacity: 1;
     transform: none;
-    clip-path: none;
-    animation: none;
     transition: none;
+  }
+
+  .hero-enter,
+  .hero-letter,
+  .hero-photo-enter,
+  .sticker-pop {
+    opacity: 1;
+    animation: none;
+  }
+
+  .sticker-pop {
+    transform: rotate(-6deg);
   }
 }
