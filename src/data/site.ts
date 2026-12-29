@@ -21,6 +21,9 @@ export type Project = {
   /* Optional honest note shown in a highlighted box. */
   note?: string;
   stack: string[];
+  /* Screenshot of the live site, shown inside the browser frame. */
+  screenshot: string;
+  screenshotAlt: string;
   liveUrl: string;
   liveLabel: string;
   githubUrl: string;
@@ -59,6 +62,8 @@ export const projects: Project[] = [
       "Railway",
       "Neon",
     ],
+    screenshot: "/screenshots/nexus-shop.jpg",
+    screenshotAlt: "Nexus Shop storefront homepage with featured electronic products",
     liveUrl: "https://nexus-shop-frontend.vercel.app/",
     liveLabel: "nexus-shop-frontend.vercel.app",
     githubUrl: "https://github.com/Adimchin/nexus-shop-frontend",
@@ -80,6 +85,8 @@ export const projects: Project[] = [
       "Fully typed API responses — no `any` in the data layer",
     ],
     stack: ["React", "Vite", "TypeScript", "Tailwind CSS", "TMDB API", "Vercel"],
+    screenshot: "/screenshots/movieworld.jpg",
+    screenshotAlt: "MovieWorld homepage browsing popular movies",
     liveUrl: "https://adimchin-movie-recommender-app.vercel.app/",
     liveLabel: "adimchin-movie-recommender-app.vercel.app",
     githubUrl: "https://github.com/Adimchin/movie-recommender-app",
