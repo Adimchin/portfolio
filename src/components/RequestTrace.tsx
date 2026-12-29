@@ -1,73 +1,47 @@
 /*
-  A request-lifecycle trace: one click followed through the whole
-  stack. The example is real — adding a product in the Nexus Shop
-  admin dashboard really does call POST /api/v1/products, check the
-  admin role, insert into Postgres and return a JSON response.
-  It is a picture of the journey, not a live log, so there are no
-  invented timings.
+  The signal path: one click followed through the whole stack.
+  The example is real — adding a product in the Nexus Shop admin
+  dashboard really does call POST /api/v1/products, check the admin
+  role, insert into Postgres and return a JSON response.
+  The copper line draws itself across the steps on scroll
+  (see .trace-line in globals.css).
 */
 const steps = [
-  {
-    title: "Button click",
-    detail: '"Add product" in the admin dashboard',
-    tag: "interface",
-  },
-  {
-    title: "REST API",
-    detail: "POST /api/v1/products",
-    tag: "HTTPS / JSON",
-  },
-  {
-    title: "Backend logic",
-    detail: "Admin role checked before anything is saved",
-    tag: "Express",
-  },
-  {
-    title: "Postgres",
-    detail: "INSERT INTO products",
-    tag: "database",
-  },
-  {
-    title: "JSON response",
-    detail: '{ "status": "success" }',
-    tag: "back to the screen",
-  },
+  { label: "Click", detail: "Admin adds a product" },
+  { label: "Request", detail: "POST /api/v1/products" },
+  { label: "Check", detail: "Admin role verified" },
+  { label: "Store", detail: "Row inserted in Postgres" },
+  { label: "Response", detail: '{ "status": "success" }' },
 ];
 
 export default function RequestTrace() {
   return (
-    <div className="overflow-hidden rounded-3xl border-2 border-ink bg-panel text-panel-ink shadow-[8px_8px_0_0_var(--accent-bright)]">
-      <div className="flex items-center gap-3 border-b-2 border-panel-ink/30 px-5 py-3.5 sm:px-7">
-        <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-accent-bright" />
-        <span className="font-mono text-xs sm:text-sm">request-lifecycle.trace</span>
-        <span className="ml-auto rounded-full border border-panel-accent px-3 py-1 font-mono text-xs font-bold tracking-widest text-panel-accent uppercase">
-          One click, whole journey
-        </span>
-      </div>
+    <div>
+      <p className="field-label text-muted">
+        Fig. 3 — One click, traced end to end (Nexus Shop)
+      </p>
 
-      <ol className="space-y-3 px-5 py-6 sm:px-7">
-        {steps.map((step, index) => (
-          <li
-            key={step.title}
-            className={`flex flex-wrap items-baseline gap-x-4 gap-y-1 rounded-2xl border px-4 py-3.5 ${
-              index === steps.length - 1
-                ? "border-panel-accent bg-panel-ink/10"
-                : "border-panel-ink/25"
-            }`}
-          >
-            <span className="font-mono text-xs font-bold text-panel-accent">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <span className="font-display text-lg font-bold tracking-tight">
-              {step.title}
-            </span>
-            <span className="font-mono text-sm text-panel-muted">{step.detail}</span>
-            <span className="ml-auto font-mono text-xs tracking-widest text-panel-muted uppercase">
-              {step.tag}
-            </span>
-          </li>
-        ))}
-      </ol>
+      <div className="relative mt-8">
+        {/* The trace line and its nodes. */}
+        <div aria-hidden="true" className="absolute top-[5px] right-0 left-0 hidden sm:block">
+          <div className="trace-line h-px bg-copper" />
+        </div>
+
+        <ol className="grid gap-8 sm:grid-cols-5 sm:gap-4">
+          {steps.map((step, i) => (
+            <li key={step.label} className="relative sm:pt-8">
+              <span
+                aria-hidden="true"
+                className="absolute top-0 left-0 hidden h-[11px] w-[11px] rounded-full border-2 border-copper bg-paper sm:block"
+              />
+              <p className="field-label text-accent">
+                {String(i + 1).padStart(2, "0")} {step.label}
+              </p>
+              <p className="mt-2 font-mono text-sm leading-relaxed">{step.detail}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   );
 }

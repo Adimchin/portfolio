@@ -21,24 +21,30 @@ const habits = [
 
 export default function About() {
   return (
-    <section aria-labelledby="about-heading" className="border-b-2 border-ink">
-      <div id="about" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-24">
+    <section aria-labelledby="about-heading" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+      <div id="about" className="scroll-mt-28">
         <Reveal>
-          <SectionHeading index="01 — About" title="Builder, end to end" id="about-heading" />
-          <div className="grid gap-10 lg:grid-cols-2">
-            <div>
-              <p className="text-2xl leading-snug font-medium sm:text-3xl">
-                I don&apos;t just build screens. I build the whole product —
-                the database it stores data in, the API that moves that data,
-                and the interface people actually use.
-              </p>
-              <p className="mt-8 font-display text-xl font-bold tracking-tight">
-                Connecting what you touch to what runs behind it
-              </p>
-            </div>
+          <SectionHeading index="02 — About" title="Behind the screen" id="about-heading" />
+        </Reveal>
+
+        <div className="grid gap-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
+            <p className="font-display text-3xl leading-snug">
+              Connecting what you <span className="italic">touch</span> to
+              what runs <span className="italic">behind it</span>.
+            </p>
+            <p className="field-label mt-8 text-muted">
+              Electronics engineering → full-stack development
+            </p>
+          </Reveal>
+
+          <Reveal className="lg:col-span-7">
             <div className="space-y-5 text-lg leading-relaxed text-muted">
               <p>
-                I got into software engineering to understand what happens
+                <span className="float-left mr-3 font-display text-6xl leading-[0.85] font-semibold text-ink">
+                  I
+                </span>
+                got into software engineering to understand what happens
                 behind the screen — from the user&apos;s click to the backend
                 logic and the database storing the result. I specialize in
                 connecting clean interfaces to reliable machinery underneath.
@@ -56,26 +62,37 @@ export default function About() {
                 the errors, and never ship code I can&apos;t explain.
               </p>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
 
         <Reveal>
-          <div className="mt-16">
+          <div className="mt-20 border-y border-line py-10">
             <RequestTrace />
           </div>
         </Reveal>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {habits.map((habit) => (
-            <Reveal key={habit.title}>
-              <article className="h-full rounded-3xl border-2 border-ink bg-surface p-6 shadow-[6px_6px_0_0_var(--ink)]">
-                <h3 className="font-display text-xl font-bold tracking-tight">
-                  {habit.title}
-                </h3>
-                <p className="mt-3 leading-relaxed text-muted">{habit.body}</p>
-              </article>
-            </Reveal>
-          ))}
+        {/* Operating principles: numbered rows, not cards. */}
+        <div className="mt-16">
+          <Reveal>
+            <p className="field-label text-muted">Operating principles</p>
+          </Reveal>
+          <div className="mt-4 divide-y divide-line-soft border-y border-line">
+            {habits.map((habit, i) => (
+              <Reveal key={habit.title}>
+                <article className="grid gap-2 py-7 sm:grid-cols-12 sm:gap-6">
+                  <p className="font-mono text-sm text-copper sm:col-span-1">
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="font-display text-2xl font-semibold tracking-tight sm:col-span-4">
+                    {habit.title}
+                  </h3>
+                  <p className="leading-relaxed text-muted sm:col-span-7">
+                    {habit.body}
+                  </p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -32,14 +32,14 @@ export default function ContactForm() {
     `?subject=${encodeURIComponent(subject)}` +
     `&body=${encodeURIComponent(body)}`;
 
+  /* Underline fields, like filling in a printed form. */
   const inputClass =
-    "w-full rounded-2xl border-2 border-ink bg-paper px-4 py-3 text-ink placeholder:text-muted focus:outline-none focus:ring-4 focus:ring-accent/40";
-  const labelClass =
-    "mb-2 block font-mono text-xs font-bold tracking-[0.2em] text-muted uppercase";
+    "w-full border-b border-line bg-transparent px-1 py-3 text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none";
+  const labelClass = "field-label mb-1 block text-muted";
 
   return (
     <form
-      className="rounded-3xl border-2 border-ink bg-surface p-6 shadow-[8px_8px_0_0_var(--ink)] sm:p-8"
+      className="border border-line bg-surface p-6 sm:p-8"
       onSubmit={(event) => {
         event.preventDefault();
         window.open(gmailUrl, "_blank", "noopener,noreferrer");
@@ -114,7 +114,7 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="mt-6 w-full rounded-full border-2 border-ink bg-accent px-7 py-3.5 font-bold text-accent-ink shadow-[5px_5px_0_0_var(--ink)] transition-transform hover:-translate-y-0.5 sm:w-auto"
+        className="field-label mt-8 w-full cursor-pointer bg-accent px-7 py-4 font-medium text-paper transition-opacity hover:opacity-85 sm:w-auto"
       >
         Send via Gmail <span aria-hidden="true">↗</span>
       </button>
@@ -123,7 +123,7 @@ export default function ContactForm() {
         Gmail?{" "}
         <a
           href={mailtoUrl}
-          className="font-bold text-accent underline underline-offset-4"
+          className="link-line font-medium text-accent"
         >
           Use your mail app instead
         </a>

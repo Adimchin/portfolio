@@ -1,133 +1,129 @@
+import Image from "next/image";
+import Reveal from "@/components/Reveal";
 import type { Project } from "@/data/site";
 
 /*
-  One project, presented as a big browser-frame panel.
-  The "panel" variant is inverted (dark in light mode, light in
-  dark mode) so the two projects feel different from each other.
-  No fake screenshots — the typography does the work.
+  One project as an editorial spread: a large figure (the real
+  screenshot, captioned like a datasheet figure) beside the text.
+  Alternate projects flip sides so the page has a rhythm.
+  Problem first, then what was built, then the stack as a spec line.
 */
-export default function ProjectCard({ project }: { project: Project }) {
-  const isPanel = project.variant === "panel";
-
-  /* Colour classes switch as a group based on the variant. */
-  const colours = isPanel
-    ? {
-        frame: "border-ink bg-panel text-panel-ink shadow-[8px_8px_0_0_var(--accent-bright)]",
-        bar: "border-panel-ink/30",
-        muted: "text-panel-muted",
-        accent: "text-panel-accent",
-        chip: "border-panel-ink/50",
-        note: "border-panel-accent bg-panel-ink/10",
-        liveButton:
-          "border-panel-ink bg-panel-accent text-panel hover:-translate-y-0.5",
-        githubButton:
-          "border-panel-ink text-panel-ink hover:bg-panel-ink hover:text-panel",
-      }
-    : {
-        frame: "border-ink bg-surface text-ink shadow-[8px_8px_0_0_var(--ink)]",
-        bar: "border-ink/20",
-        muted: "text-muted",
-        accent: "text-accent",
-        chip: "border-ink/40",
-        note: "border-accent bg-accent/10",
-        liveButton:
-          "border-ink bg-accent text-accent-ink hover:-translate-y-0.5",
-        githubButton: "border-ink text-ink hover:bg-ink hover:text-paper",
-      };
-
+export default function ProjectCard({
+  project,
+  flip,
+}: {
+  project: Project;
+  flip: boolean;
+}) {
   return (
-    <article className={`overflow-hidden rounded-3xl border-2 ${colours.frame}`}>
-      {/* Browser bar */}
-      <div className={`flex items-center gap-3 border-b-2 px-5 py-3.5 sm:px-8 ${colours.bar}`}>
-        <span aria-hidden="true" className="flex gap-1.5">
-          <span className="h-3 w-3 rounded-full bg-accent-bright" />
-          <span className="h-3 w-3 rounded-full border border-current opacity-50" />
-          <span className="h-3 w-3 rounded-full border border-current opacity-50" />
-        </span>
-        <span className={`truncate font-mono text-xs sm:text-sm ${colours.muted}`}>
-          {project.liveLabel}
-        </span>
-        <span className={`ml-auto shrink-0 font-mono text-xs font-bold tracking-widest uppercase ${colours.accent}`}>
-          {project.status}
-        </span>
-      </div>
-
-      <div className="px-5 py-10 sm:px-8 sm:py-12">
-        <p className={`font-mono text-sm font-bold tracking-[0.25em] uppercase ${colours.accent}`}>
-          Project {project.index}
-        </p>
-
-        <h3 className="mt-4 font-display text-5xl font-bold tracking-tight uppercase sm:text-6xl">
-          {project.name}
-        </h3>
-
-        {/* Problem first, then the detail. */}
-        <p className="mt-6 max-w-3xl text-xl leading-relaxed font-medium sm:text-2xl">
-          {project.problem}
-        </p>
-
-        <ul className={`mt-8 grid max-w-3xl gap-3 text-base leading-relaxed sm:grid-cols-2 ${colours.muted}`}>
-          {project.highlights.map((highlight) => (
-            <li key={highlight} className="flex gap-2.5">
-              <span aria-hidden="true" className={`font-bold ${colours.accent}`}>
-                →
-              </span>
-              <span>{highlight}</span>
-            </li>
-          ))}
-        </ul>
-
-        {project.note && (
-          <p className={`mt-8 max-w-3xl rounded-2xl border-2 border-dashed p-5 leading-relaxed ${colours.note}`}>
-            <strong className="font-bold">Worth knowing: </strong>
-            {project.note}
-          </p>
-        )}
-
-        <ul aria-label={`${project.name} technology stack`} className="mt-8 flex flex-wrap gap-2.5">
-          {project.stack.map((tech) => (
-            <li
-              key={tech}
-              className={`rounded-full border px-3.5 py-1.5 font-mono text-sm ${colours.chip}`}
-            >
-              {tech}
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-10 flex flex-wrap gap-4">
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`rounded-full border-2 px-7 py-3.5 font-bold transition-transform ${colours.liveButton}`}
-          >
-            Visit live site <span aria-hidden="true">↗</span>
-            <span className="sr-only">
-              {project.name} (opens in a new tab)
+    <article>
+      {/* Spread header: index, name, status, across a rule. */}
+      <Reveal>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-line pt-6">
+          <h3 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+            <span className="mr-4 align-middle font-mono text-sm font-normal text-copper">
+              {project.index}
             </span>
-          </a>
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`rounded-full border-2 px-7 py-3.5 font-bold transition-colors ${colours.githubButton}`}
-          >
-            GitHub <span aria-hidden="true">↗</span>
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
-          {project.apiUrl && (
+            {project.name}
+          </h3>
+          <p className="field-label text-muted">
+            Status — <span className="text-accent">{project.status}</span>
+          </p>
+        </div>
+      </Reveal>
+
+      <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-12">
+        {/* Figure: screenshot linking to the live site. */}
+        <Reveal className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
+          <figure>
             <a
-              href={project.apiUrl}
+              href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`rounded-full border-2 px-7 py-3.5 font-bold transition-colors ${colours.githubButton}`}
+              aria-label={`Open ${project.name} live site`}
+              className="block overflow-hidden border border-line bg-surface p-2"
             >
-              Backend API <span aria-hidden="true">↗</span>
-              <span className="sr-only">(opens in a new tab)</span>
+              <span className="reveal-figure block overflow-hidden">
+                <Image
+                  src={project.screenshot}
+                  alt={project.screenshotAlt}
+                  width={1352}
+                  height={560}
+                  className="figure-img h-auto w-full"
+                />
+              </span>
             </a>
-          )}
-        </div>
+            <figcaption className="field-label mt-3 flex flex-wrap justify-between gap-2 text-muted">
+              <span>
+                <span className="text-copper">Fig. {project.index}</span> —{" "}
+                {project.name}, as deployed
+              </span>
+              <span>{project.liveLabel}</span>
+            </figcaption>
+          </figure>
+        </Reveal>
+
+        {/* Text column. */}
+        <Reveal className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
+          <div>
+            <p className="field-label text-muted">The problem</p>
+            <p className="mt-3 font-display text-2xl leading-snug">
+              {project.problem}
+            </p>
+
+            <p className="field-label mt-9 text-muted">What I built</p>
+            <ul className="mt-3 divide-y divide-line-soft border-y border-line-soft">
+              {project.highlights.map((highlight) => (
+                <li key={highlight} className="flex gap-3 py-3 leading-relaxed">
+                  <span aria-hidden="true" className="font-mono text-accent">
+                    +
+                  </span>
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
+
+            {project.note ? (
+              <p className="mt-6 border-l-2 border-copper pl-4 leading-relaxed text-muted italic">
+                {project.note}
+              </p>
+            ) : null}
+
+            <p className="field-label mt-9 text-muted">Stack</p>
+            <p className="mt-2 font-mono text-sm leading-relaxed">
+              {project.stack.join("  ·  ")}
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="field-label link-line font-medium text-accent"
+              >
+                Visit live site ↗
+              </a>
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="field-label link-line"
+              >
+                Source on GitHub ↗
+              </a>
+              {project.apiUrl ? (
+                <a
+                  href={project.apiUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="field-label link-line"
+                >
+                  Backend API ↗
+                </a>
+              ) : null}
+            </div>
+          </div>
+        </Reveal>
       </div>
     </article>
   );
