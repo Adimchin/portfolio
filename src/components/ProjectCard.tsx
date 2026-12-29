@@ -5,7 +5,7 @@ import type { Project } from "@/data/site";
   One project, presented as a big browser-frame panel.
   The "panel" variant is inverted (dark in light mode, light in
   dark mode) so the two projects feel different from each other.
-  No fake screenshots — the typography does the work.
+  Each card pairs the project with a real screenshot of the live site.
 */
 export default function ProjectCard({ project }: { project: Project }) {
   const isPanel = project.variant === "panel";
@@ -18,7 +18,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         muted: "text-panel-muted",
         accent: "text-panel-accent",
         chip: "border-panel-ink/50",
-        note: "border-panel-accent bg-panel-ink/10",
+        note: "border-panel-accent bg-transparent text-panel-ink",
         liveButton:
           "border-panel-ink bg-panel-accent text-panel hover:-translate-y-0.5",
         githubButton:
@@ -30,7 +30,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         muted: "text-muted",
         accent: "text-accent",
         chip: "border-ink/40",
-        note: "border-accent bg-accent/10",
+        note: "border-accent bg-transparent text-ink",
         liveButton:
           "border-ink bg-accent text-accent-ink hover:-translate-y-0.5",
         githubButton: "border-ink text-ink hover:bg-ink hover:text-paper",
